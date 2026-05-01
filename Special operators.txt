@@ -1,0 +1,70 @@
+SPECIAL OPERATORS
+
+IN OPERATOR
+
+QUESTION
+
+Find employees who are working in Chennai, Mumbai, or Delhi
+
+ANS 
+
+SELECT emp_name ,city
+FROM employees
+WHERE city IN("chennai","mumbai","delhi")
+
+
+BETWEEN OPERATOR
+
+QUESTION
+
+Find employees whose salary is between 25,000 and 40,000
+
+ANS 
+
+SELECT emp_name , salary
+FROM employees
+WHERE salary BETWEEN 25000 AND 40000 
+
+
+LIKE
+
+QUESTION
+
+Find employees whose name starts with 'A'
+
+ANS
+
+SELECT emp_name 
+FROM employees
+WHERE emp_name LIKE "A%"
+
+
+DISTINCT
+
+QUESTION
+
+Remove the duplicate department  and city names from the employees table
+
+ANS 
+
+SELECT DISTINCT department,city
+FROM employees
+
+LIMIT
+
+
+QUESTION
+
+Find top 5 employees with highest salary
+
+ANS
+
+SELECT emp_name, salary
+FROM employees
+ORDER BY salary DESC
+LIMIT 5 
+
+
+
+
+

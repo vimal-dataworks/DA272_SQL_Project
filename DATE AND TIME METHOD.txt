@@ -1,0 +1,107 @@
+DATE AND DATE TIME METHOD
+
+
+Question
+
+1.Employees Joined After a Specific Date Find employees who joined after '2022-01-01'
+
+
+ANS
+
+SELECT emp_name, joining_date
+FROM employees
+WHERE joining_date > '2022-01-01'
+
+
+Question
+
+2. Employees Joined in Current Year Display employees who joined in the current year
+
+ANS 
+
+SELECT emp_name, joining_date
+FROM employees
+WHERE YEAR(joining_date) = YEAR(CURDATE())
+
+
+Question
+
+3.Calculate Employee Experience Show employee name and years of experience from joining date till today
+
+ANS
+
+SELECT emp_name, joining_date,
+TIMESTAMPDIFF(YEAR, joining_date, CURDATE()) AS experience_years
+FROM employees
+
+
+Question
+
+4.Employees Joined in Last 30 Days Find employees who joined in the last 30 days
+
+
+ANS
+
+SELECT emp_name, joining_date
+FROM employees
+WHERE DATEDIFF(CURDATE(), joining_date) <= 30
+
+
+Question
+
+5. Extract Year from Joining Date Display employee name and joining year only
+
+
+ANS
+
+SELECT emp_name, YEAR(joining_date) AS joining_year
+FROM employees
+
+
+Question
+
+6.Extract Year from Joining Date Display employee name and joining year only
+
+
+ANS
+
+SELECT emp_name, DAY(joining_date) AS joining_year
+FROM employees
+
+
+Question
+
+7.Find Employees Joined Between Dates Get employees who joined between '2021-01-01' and '2023-01-01'
+
+
+ANS
+
+SELECT emp_name, joining_date
+FROM employees
+WHERE joining_date BETWEEN '2021-01-01' AND '2023-01-01'
+
+
+Question
+
+8.Days Since Joining Calculate number of days each employee worked
+
+
+ANS
+
+SELECT emp_name, joining_date,
+DATEDIFF(CURDATE(), joining_date) AS days_worked
+FROM employees
+
+
+Question
+
+9.Add 6 Months to Joining Date
+
+ANS
+
+SELECT emp_name, joining_date,
+DATE_ADD(joining_date, INTERVAL 6 MONTH) AS new_date
+FROM employees;
+
+
+

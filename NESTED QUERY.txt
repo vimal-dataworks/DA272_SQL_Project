@@ -1,0 +1,153 @@
+NESTED QUERY
+
+Question
+
+
+1. Employees Earning More Than Average Salary
+
+
+ANS
+
+
+SELECT emp_name,salary
+FROM employees
+WHERE salary >(SELECT AVG(salary) FROM employees)
+
+
+Question
+
+
+2.Employees in the Same Department as 'Arun'
+
+
+ANS
+
+
+SELECT emp_name,department
+FROM employees
+WHERE department = (SELECT department FROM employees WHERE emp_name = "ARUN")
+
+
+Question
+
+
+3.Employees Working on Projects
+
+
+Salary 
+
+
+SELECT emp_name
+FROM employees
+WHERE emp_id IN (SELECT emp_id FROM projects)
+
+
+Question
+
+
+4.Employees Working in IT Department
+
+
+ANS
+
+SELECT emp_name
+FROM employees
+WHERE emp_department = (SELECT dept_name FROM departments 
+    WHERE dept_name = "IT")
+
+
+
+Question
+
+5.Employees Not Working on Any Project
+
+
+ANS
+
+SELECT emp_name
+FROM employees
+WHERE emp_id NOT IN (SELECT emp_id FROM projects)
+
+
+Question
+
+
+6 Department with Highest Total Salary
+
+
+ANS
+
+
+SELECT department
+FROM employees
+GROUP BY department
+HAVING SUM(salary) = (
+    SELECT MAX(total_salary)
+    FROM (
+        SELECT SUM(salary) AS total_salary
+        FROM employees
+        GROUP BY department
+    ) AS temp
+)
+
+
+Question
+
+7. Employees with Salary Greater Than Any HR Employee
+
+
+ANS
+
+SELECT emp_name, emp_salary
+FROM employees
+WHERE emp_salary > ANY (
+    SELECT emp_salary 
+    FROM employees 
+    WHERE emp_department = 'HR')
+
+
+
+Question
+
+
+8. Employees with Salary Greater Than All HR Employees
+
+
+ANS
+
+SELECT emp_name, emp_salary
+FROM employees
+WHERE emp_salary > ALL (
+    SELECT emp_salary 
+    FROM employees 
+    WHERE emp_department = 'HR'
+)
+
+
+Question
+
+
+9. Employees Who Worked on At Least One Project
+
+
+ANS
+
+SELECT emp_name
+FROM employees
+WHERE emp_id IN (
+    SELECT emp_id FROM projects
+)
+
+
+Question
+
+10. Employees with Maximum Salar
+
+
+ANS
+
+SELECT wmp_name, salary
+FROM employees
+WHERE salary = (
+    SELECT MAX(salary) FROM employees
+)

@@ -1,0 +1,117 @@
+MATH AND MATH METHOD
+
+Question
+
+1. 1. Add Bonus to Salary Display employee salary with a bonus of 5000 added
+
+
+ANS
+
+SELECT emp_name,salary ,salary+5000 AS bonus_salary
+FROM employees
+
+
+Question
+
+2. Calculate Average Salary Find the average salary of all employees Calculate Average Salary
+
+ANS
+
+SELECT emp_name, salary,
+(SELECT AVG(salary) FROM employees) AS avg_salary
+FROM employees
+
+
+Question
+
+3. Find Highest Salary Display the maximum salary in the company
+
+
+ANS
+
+SELECT MAX(salary) AS max_salary
+FROM employees
+
+
+Question
+
+4.Find Lowest Salary Display the minimum salary in the company
+
+
+ANS
+
+SELECT MIN(salary) AS min_salary
+FROM employees
+
+
+Question
+
+5.Total Salary Expense Calculate the total salary paid to all employees
+
+ANS
+
+SELECT SUM(salary) AS total_salary
+FROM employees
+
+
+
+Question
+
+6. Round Salary Values Round employee salaries to the nearest 1000
+
+ANS
+
+SELECT ROUND(salary,-3) AS round_off
+FROM employees
+
+
+Question
+
+7.Calculate Salary Difference Find the difference between highest and lowest salary
+
+ANS
+
+
+SELECT MAX(salary) - MIN(salary) AS salary_difference
+FROM employees
+
+
+
+Question
+
+8. Count Employees Count total number of employees in the company
+
+ANS
+
+SELECT COUNT(*)
+FROM employees
+
+
+Question
+
+9. Increase Salary by 10% Display salary after applying a 10% increment
+
+
+ANS
+
+SELECT emp_name, salary, 
+salary+(salary * 0.10) AS increment_salary
+FROM employees
+
+
+Question
+
+10.10. Find Salary Modulus Find employees whose salary is divisible by 2
+
+ANS
+
+SELECT MOD(salary, 2)=0 AS salary_modulus
+FROM employees
+
+
+Question
+
+11.Average Salary by Department Find average salary for each department
+
+
+

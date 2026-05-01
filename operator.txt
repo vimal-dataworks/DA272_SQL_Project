@@ -1,0 +1,56 @@
+AND OPERARTOR
+
+QUESTION
+
+Find employees who belong to IT department
+AND
+have salary greater than 35,000 ?
+
+ANS 
+
+SELECT * FROM employees
+WHERE department ="IT"
+AND salary > 35000
+
+
+OR OPERARTOR
+
+QUESTION
+
+Find employees who are working in Chennai
+OR
+are working in Mumbai
+
+ANS 
+
+SELECT emp_name, city
+FROM employees
+WHERE city ="chennai"
+OR city ="Mumbai"
+
+
+NOT OPERARTOR
+
+QUESTION
+
+Find employees who are NOT in the IT department
+
+ANS
+
+SELECT emp_name ,department
+FROM employees
+WHERE department <> "IT"
+
+
+NULL VALUES
+
+QUESTION
+
+Find employees whose salary is NULL
+
+
+ANS
+
+SELECT emp_name ,salary
+FROM employees
+WHERE salary is NULL 

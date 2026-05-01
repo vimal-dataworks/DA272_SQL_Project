@@ -1,0 +1,112 @@
+STRING AND STRING METHOD
+
+Question
+
+1.Convert Names to Uppercase
+
+ANS 
+
+SELECT 
+UPPER(emp_name) AS Name,
+UPPER(city) AS City,
+UPPER(department) AS Department
+FROM employees
+
+
+Question
+
+2.Convert Names to Lowercase
+
+ANS
+
+SELECT 
+LOWER(emp_name) AS Name,
+LOWER(city) AS City,
+LOWER(department) AS Department
+FROM employees
+
+
+Question
+
+3. Combine Name and Department
+
+ANS
+
+SELECT CONCAT(emp_name, ' - ', department) AS emp_details
+FROM employees
+
+
+Question
+
+4. Find Length of Employee Names
+
+ANS
+
+SELECT LENGTH (emp_name) AS len_name
+FROM employees
+
+
+Question
+
+
+5. Extract First 3 Characters of Name
+
+ANS
+
+SELECT SUBSTRING(emp_name, 1, 3) AS short_name
+FROM employees
+
+
+Question
+
+6. Replace City Name, Replace 'Chennai' with 'Chn' in the output
+
+ANS 
+
+SELECT REPLACE (city,'Chennai','Chn') AS city_short
+FROM employees
+
+
+Question
+
+7. Trim Extra Spaces from name
+
+
+ANS
+
+SELECT TRIM(emp_name)
+FROM employees
+
+
+Question
+
+8. Find Employees Whose Name Starts with 'A'
+
+ANS
+
+SELECT emp_name 
+FROM employees
+WHERE emp_name LIKE 'A%';
+
+
+
+Question
+
+9. Find Position of Character, Find position of letter 'a' in employee names
+
+ANS
+
+SELECT LOCATE ('a', emp_name) AS position
+FROM employees
+
+
+Question
+
+10. Reverse Employee Names
+
+ANS
+
+SELECT REVERSE (emp_name) AS reverse_name
+FROM employees
+
+

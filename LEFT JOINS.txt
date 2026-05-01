@@ -1,0 +1,68 @@
+LEFT JOINS 
+
+Question
+
+1. Display all employees and their project names (if any).
+
+
+ANS
+
+SELECT e.emp_name,p.project_name
+FROM employees e
+LEFT JOIN projects p
+ON e.emp_id=p.emp_id
+
+
+Question
+
+
+2. Find employees who don’t have any project.
+
+
+ANS
+
+SELECT e.emp_name,p.project_name
+FROM employees e
+LEFT JOIN projects p
+ON e.emp_id=p.emp_id
+WHERE p.project_name IS NULL
+
+
+Question
+
+
+3.Show all employees with department location.
+
+
+ANS
+
+SELECT e.emp_name, e.department, d.location
+FROM employees e
+LEFT JOIN departments d
+ON e.department = d.dept_name
+
+
+QUESTIOn
+
+4. Employees with Salary and Department Location
+
+ANS
+
+SELECT e.emp_name, SUM(p.hours_worked) AS total_hours
+FROM employees e
+LEFT JOIN projects p
+ON e.emp_id = p.emp_id
+GROUP BY e.emp_name
+
+
+Question
+
+5. Departments and Their Employees (Including Empty Departments)
+
+
+ANS
+
+SELECT d.dept_name, e.emp_name
+FROM departments d
+LEFT JOIN employees e
+ON d.dept_name = e.department

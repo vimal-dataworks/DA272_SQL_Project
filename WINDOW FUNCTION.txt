@@ -1,0 +1,124 @@
+WINDOW FUNCTION
+
+
+Question
+
+1.Rank Employees by Salary (Highest First)
+
+
+ANS
+
+SELECT emp_name,salary,
+RANK() OVER (ORDER BY salary DESC) AS highest_salary
+FROM employees
+
+
+Question
+
+
+2. Rank Employees Within Each Department
+
+
+ANS
+
+SELECT emp_name, department, salary,
+RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS dept_rank
+FROM employees
+
+
+Question
+
+3.Running Total of Salary
+
+
+ANS
+
+SELECT emp_name, salary,
+SUM(salary) OVER (ORDER BY salary DESC) AS running_salary
+FROM employees
+
+
+Question
+
+
+4.Find Highest Salary in Each Department (Without GROUP BY)
+
+
+ANS
+
+SELECT emp_name,department,salary,
+MAX(salary) OVER (PARTITION BY department) high_dept_salary
+FROM employees
+
+
+Question
+
+5.Compare Employee Salary with Previous Employee
+
+
+ANS
+
+
+SELECT emp_name,salary,
+LAG(salary) OVER (ORDER BY salary) AS previous_salary
+FROM employees
+
+
+Question
+
+6. Compare Salary with Previous Employee
+
+ANS
+
+SELECT emp_name, salary,
+LAG(salary) OVER (ORDER BY emp_id) AS prev_salary
+FROM employee
+
+
+Question
+
+ANS
+
+7. Compare Salary with Next Employee
+
+
+ANS
+
+SELECT emp_name, salary,
+LEAD(salary) OVER (ORDER BY emp_id) AS next_salary
+FROM employees
+
+
+Question
+
+8. Row Number for Each Employee
+
+ANS
+
+SELECT emp_name,
+ROW_NUMBER() OVER (ORDER BY emp_id) AS row_num
+FROM employees
+
+
+Question
+
+9. Dense Rank for Salary
+
+ANS
+
+SELECT emp_name, salary,
+DENSE_RANK() OVER (ORDER BY salary DESC) AS dense_rank
+FROM employees
+
+
+Question
+
+10. Total Project Hours per Employee (Window)
+
+
+ANS
+
+SELECT emp_id, hours_worked,
+SUM(hours_worked) OVER (PARTITION BY emp_id) AS total_hours
+FROM projects
+

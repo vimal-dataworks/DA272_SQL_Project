@@ -1,0 +1,62 @@
+GROUPBY 
+
+
+Question
+
+1. Count Employees in Each Department
+
+
+ANS
+
+SELECT department, COUNT(*) AS total_emp
+FROM employees
+GROUP BY department
+
+
+Question
+
+2.Total Salary by Department
+
+
+ANS
+
+SELECT department, SUM(salary) AS total_salary
+FROM employees
+GROUP BY department
+
+
+Question
+
+3. Average Salary by Department
+
+
+ANS
+
+SELECT department, AVG(salary) AS avg_salary
+FROM employees
+GROUP BY department
+
+
+Question
+
+4.Maximum Salary in Each Department
+
+ANS
+
+SELECT department, MAX(salary) AS avg_salary
+FROM employees
+GROUP BY department
+
+
+Question
+
+5.Count Employees by City
+
+ANS
+
+SELECT city, COUNT(emp_name) AS city_count
+FROM employees
+GROUP BY city
+
+
+ 

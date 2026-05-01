@@ -1,0 +1,75 @@
+Right Join
+
+
+Question
+
+1.All Projects with Employee Names (Even if No Employee)
+
+
+Ans
+
+SELECT p.project_name, e.emp_name
+FROM employees e
+RIGHT JOIN projects p
+ON e.emp_id = p.emp_id
+
+
+Question
+
+
+2.Projects Without Assigned Employees
+
+
+ANS
+
+SELECT p.project_name
+FROM employees e
+RIGHT JOIN projects p
+ON e.emp_id=p.emp_id
+WHERE e.emp_id IS NULL
+
+
+Question
+
+
+3. Department Location with Employee Salary (Include Departments Without Employees)
+
+
+ANS
+
+SELECT d.location, e.emp_salary
+FROM employees e
+RIGHT JOIN departments d
+ON e.emp_department = d.dept_name
+
+
+Question
+
+
+4.All Departments with Employees (Include Empty Departments)
+
+
+ANS
+
+
+SELECT d.dept_name, e.emp_name
+FROM employees e
+RIGHT JOIN departments d
+ON e.department = d.dept_name
+
+
+Question
+
+
+5. All Projects with Total Hours (Even if No Employee Assigned)
+
+
+ANS
+
+
+SELECT p.project_name, SUM(p.hours_worked) AS total_hours
+FROM employees e
+RIGHT JOIN projects p
+ON e.emp_id = p.emp_id
+GROUP BY p.project_name
+

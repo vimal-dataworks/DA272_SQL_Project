@@ -1,0 +1,51 @@
+AGGREGATE FUNCTIOn
+
+Question
+
+1.Total Salary by Department
+
+
+ANS
+
+SELECT emp_department, SUM(emp_salary) AS total_salary
+FROM employees
+GROUP BY emp_department
+
+
+
+Question
+
+2.Average Salary in Each City
+
+
+ANS
+
+SELECT emp_city, AVG(emp_salary) AS avg_salary
+FROM employees
+GROUP BY emp_city
+
+
+Question
+
+3.Count of Employees in Each Department
+
+
+ANS
+
+SELECT department, COUNT(*) AS total_employees
+FROM employees
+GROUP BY department
+
+
+Question
+
+4.Maximum and Minimum Salary by Department
+
+
+ANS
+
+SELECT department, 
+       MAX(salary) AS max_salary,
+       MIN(salary) AS min_salary
+FROM employees
+GROUP BY department

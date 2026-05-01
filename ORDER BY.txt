@@ -1,0 +1,57 @@
+ORDER BY 
+
+
+Question
+
+1.Sort Employees by Salary (Ascending)
+
+ANS
+
+SELECT emp_name, salary
+FROM employees
+ORDER BY salary ASC
+
+Question
+
+2.Sort Employees by Salary (Descending)
+
+ANS
+
+SELECT emp_name, salary
+FROM employees
+ORDER BY salary DESC
+
+
+Question
+
+3. Sort by Joining Date (Latest First)
+
+ANS
+
+SELECT emp_name, joining_date
+FROM employees
+ORDER BY joining_date DESC
+
+
+Question
+
+4.Sort by Name Alphabetically
+
+
+ANS
+
+SELECT emp_name
+FROM employees
+ORDER BY emp_name ASC
+
+
+Question
+
+5. Sort by Department and Salary
+
+ANS
+
+SELECT emp_name,department,salary
+FROM employees
+ORDER BY department ASC,salary DESC
+

@@ -1,0 +1,110 @@
+WHERE CONDITOn
+
+QUESTION
+
+1. Find employees whose salary is greater than 25,000
+
+ANS 
+
+SELECT emp_name, salary
+FROM employees
+WHERE salary >25000
+
+
+QUESTION
+
+2.Find employees who work in the HR department
+
+ANS 
+
+SELECT emp_name, department
+FROM employees
+WHERE department ="IT"
+
+
+QUESTION
+
+3. Find employees who are from Chennai
+
+ANS
+
+SELECT emp_name, city
+FROM employees
+WHERE city = "chennai"
+
+
+QUESTION
+
+4.Find employees whose salary is less than 35,000
+
+
+ANS
+
+SELECT emp_name, salary
+FROM employees
+WHERE salary<35000
+
+QUESTION
+
+5. Find employees whose name contains 'a'
+
+ANS 
+
+SELECT emp_name
+FROM employees
+WHERE emp_name LIKE "%a%"
+
+
+QUESTION
+
+6. Find employees who joined after 2022
+
+ANS
+
+SELECT emp_name,joining_date
+FROM employees
+WHERE joining_date > 2022-01-01
+
+
+QUESTION
+
+7. Find employees who are in IT department AND located in Mumbai
+
+ANS
+
+SELECT emp_name,department,city
+FROM employees
+WHERE department ="IT"
+AND city ="mumbai"
+
+QUESTION
+
+8. Find employees who are in Sales OR have salary greater than 35,000
+
+ANS
+
+SELECT emp_name,department,salary
+FROM employees
+WHERE department ="sales"
+OR salary>35000
+
+
+QUESTION
+
+9. Find employees whose salary is NOT NULL
+
+ANS
+
+SELECT * FROM employees
+WHERE salary IS NOT NULL
+
+
+QUESTION
+
+10. Find employees whose emp_id is 1, 3, or 5
+
+ANS
+
+SELECT emp_id,emp_name
+FROM employees
+WHERE emp_id IN (1,3,5)

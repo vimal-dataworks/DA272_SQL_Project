@@ -1,0 +1,71 @@
+INNER JOINS
+
+
+Question 
+
+1. Get employee name, department, and department location.
+
+
+ANS
+
+SELECT e.emp_name, e.department,d.location
+FROM employees e
+INNER JOIN departments d
+ON e.emp_id=d.dept_id
+
+
+Question 
+
+2. Display employee name, project name, and hours worked.
+
+
+ANS
+
+SELECT e.emp_name, p.project_name,p.hours_worked
+FROM employees e
+INNER JOIN projects p
+ON e.emp_id=p.emp_id
+
+
+Question 
+
+3. IT Department Employees with Project Details
+
+
+ANS
+
+SELECT e.emp_name, e.department,p.project_name
+FROM employees e
+INNER JOIN projects p
+ON e.emp_id=p.emp_id
+WHERE e.department="IT"
+
+
+Question 
+
+4. Employees with Salary and Department Location
+
+ANS
+
+
+SELECT e.emp_name, e.salary, d.location
+FROM employees e
+INNER JOIN departments d
+ON e.department = d.dept_name;
+
+
+Question
+
+5.Total Hours Worked by Each Employee (Only Those with Projects)
+
+
+ANS
+
+SELECT e.emp_name,SUM(p.hours_worked) AS total_hours
+FROM employees e
+INNER JOIN projects p
+ON e.emp_id=p.emp_id
+GROUP BY e.emp_name
+
+
+
